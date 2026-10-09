@@ -237,3 +237,16 @@ def api_hist(
 
 if __name__ == "__main__":
     uvicorn.run("server:app", host="0.0.0.0", port=8000, reload=False)
+
+
+# ----------------- UI at site root (replaces the old nginx rewrites for 31.ptaylor.online) -----------------
+# ui.html references ui.css, ui.js and "Playing Cards/..." relative to "/", so serve:
+#   /            -> static/ui.html
+#   /<anything>  -> static/<anything>   (fallback mount; /api/* and /static/* above take precedence)
+from fastapi.responses import FileResponse
+
+@app.get("/", include_in_schema=False)
+def _ui_root():
+    return FileResponse("static/ui.html")
+
+app.mount("/", StaticFiles(directory="static"), name="static-root")

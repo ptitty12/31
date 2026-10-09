@@ -1,0 +1,8 @@
+# Deployed by Dokploy (project "thirtyOne"). Domain + Traefik labels are added by Dokploy at deploy time.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    volumes:
+      # enumeration cache written at runtime; lives outside the checkout so redeploys keep it
+      - /root/projects/_data/31/depth_hist_cache.sqlite:/app/depth_hist_cache.sqlite
